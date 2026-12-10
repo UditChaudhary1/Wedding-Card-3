@@ -1,0 +1,770 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Amisha & Aman | Wedding Invitation</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background:
+        radial-gradient(ellipse at 10% 10%, rgba(236,197,174,.35), transparent 35%),
+        radial-gradient(ellipse at 90% 85%, rgba(215,184,145,.3), transparent 35%),
+        linear-gradient(135deg, #fffaf3, #f8e9df, #fff8f0);
+      color: #593c32;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "✿     ❀        ✿       ❀";
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      font-size: 55px;
+      letter-spacing: 45px;
+      color: rgba(174,125,91,.07);
+      pointer-events: none;
+      z-index: 0;
+      white-space: pre-wrap;
+    }
+
+    section, footer, .cover {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* OPENING COVER */
+    .cover {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 25px;
+      background:
+        linear-gradient(135deg, rgba(55,30,29,.55), rgba(102,65,53,.40), rgba(55,30,29,.65)),
+        url('https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1800&q=85')
+        center/cover;
+      color: white;
+    }
+
+    .cover-content {
+      max-width: 700px;
+      padding: 45px 30px;
+      border: 1px solid rgba(240,211,177,.7);
+      outline: 1px solid rgba(240,211,177,.3);
+      outline-offset: 10px;
+      background: rgba(60,35,30,.20);
+      backdrop-filter: blur(4px);
+      animation: fadeUp 1.5s ease;
+    }
+
+    .cover h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      letter-spacing: 5px;
+      font-weight: 400;
+      margin-bottom: 20px;
+    }
+
+    .cover h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(65px,12vw,110px);
+      font-weight: 400;
+      line-height: 1.2;
+      color: #fff0d8;
+      text-shadow: 0 4px 20px rgba(0,0,0,.25);
+    }
+
+    .cover p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 25px;
+      margin: 20px 0 35px;
+      letter-spacing: 2px;
+    }
+
+    .open-btn {
+      padding: 15px 35px;
+      border: 1px solid #e7c69d;
+      background: linear-gradient(135deg,#fff7ec,#e8c9a8);
+      color: #68443b;
+      border-radius: 30px;
+      font-size: 13px;
+      letter-spacing: 2px;
+      cursor: pointer;
+      transition: .3s;
+    }
+
+    .open-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(0,0,0,.2);
+    }
+
+    section {
+      padding: 85px 20px;
+      text-align: center;
+    }
+
+    .small-heading {
+      font-size: 12px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: #ad795d;
+      margin-bottom: 18px;
+    }
+
+    .divider {
+      color: #c69b72;
+      font-size: 30px;
+      margin: 20px 0;
+    }
+
+    /* INTRODUCTION */
+    .intro {
+      background:
+        radial-gradient(circle at top left, rgba(226,190,165,.22), transparent 40%),
+        linear-gradient(135deg,#fffaf4,#f7e9df,#fff9f1);
+    }
+
+    .couple-names {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(55px,10vw,90px);
+      color: #8c5148;
+      margin: 15px 0;
+    }
+
+    .ampersand { color: #c69b72; }
+
+    .intro-text {
+      max-width: 650px;
+      margin: 20px auto;
+      line-height: 2.1;
+      font-size: 15px;
+      color: #785d52;
+    }
+
+    .intro-date {
+      font-family: 'Cormorant Garamond',serif;
+      font-size: 34px;
+      color: #805044;
+    }
+
+    /* COUNTDOWN */
+    .countdown-section {
+      background:
+        radial-gradient(circle at 15% 15%,#a77b68,transparent 45%),
+        linear-gradient(135deg,#69443d,#946a58,#68443c);
+      color: white;
+    }
+
+    .countdown-section h2,
+    .events-section h2 {
+      font-family: 'Cormorant Garamond',serif;
+      font-size: 45px;
+      font-weight: 500;
+      margin-bottom: 15px;
+    }
+
+    .countdown {
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      margin-top: 35px;
+    }
+
+    .time-box {
+      width: 105px;
+      padding: 20px 10px;
+      background: rgba(255,255,255,.13);
+      border: 1px solid rgba(255,255,255,.3);
+      border-radius: 15px;
+      backdrop-filter: blur(8px);
+    }
+
+    .time-box span {
+      display: block;
+      font-size: 36px;
+      font-family: 'Cormorant Garamond',serif;
+    }
+
+    .time-box small {
+      font-size: 11px;
+      letter-spacing: 2px;
+    }
+
+    /* EVENTS */
+    .events-section {
+      background:
+        radial-gradient(circle at top left,rgba(226,190,165,.22),transparent 40%),
+        linear-gradient(135deg,#fffaf4,#f7e9df,#fff9f1);
+    }
+
+    .events-grid {
+      max-width: 1050px;
+      margin: 45px auto 0;
+      display: grid;
+      grid-template-columns: repeat(2,minmax(0,1fr));
+      gap: 25px;
+    }
+
+    .event-card {
+      background: rgba(255,255,255,.78);
+      backdrop-filter: blur(12px);
+      border: 1px solid #dfc19f;
+      border-radius: 22px;
+      padding: 35px 25px;
+      box-shadow: 0 12px 35px rgba(111,72,54,.10);
+      transition: .35s;
+    }
+
+    .event-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 18px 40px rgba(111,72,54,.18);
+    }
+
+    .event-icon {
+      font-size: 38px;
+      margin-bottom: 15px;
+    }
+
+    .event-card h3 {
+      font-family: 'Cormorant Garamond',serif;
+      font-size: 38px;
+      color: #89584b;
+      margin-bottom: 10px;
+    }
+
+    .event-date {
+      color: #b17c58;
+      font-weight: 600;
+      font-size: 14px;
+      letter-spacing: 1px;
+      margin-bottom: 20px;
+    }
+
+    .event-card > p {
+      font-size: 13px;
+      line-height: 1.9;
+      color: #765b50;
+    }
+
+    /* VENUE DETAILS */
+    .venue-info {
+      margin-top: 20px;
+      padding: 18px 12px;
+      background: linear-gradient(135deg,#fffaf4,#f6e9dc);
+      border-radius: 15px;
+      border: 1px solid #dfc19f;
+    }
+
+    .venue-info .venue-name {
+      font-weight: 600;
+      color: #805044;
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+
+    .venue-info .venue-address {
+      font-size: 12px;
+      line-height: 1.8;
+      margin-bottom: 12px;
+    }
+
+    .map-link {
+      display: inline-block;
+      color: #a66b45;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 10px 17px;
+      border: 1px solid #c69b72;
+      border-radius: 25px;
+      transition: .3s;
+    }
+
+    .map-link:hover {
+      background: #a66b45;
+      color: white;
+    }
+
+    .venue-tba {
+      font-size: 12px;
+      color: #a17c68;
+      font-style: italic;
+      margin-top: 15px;
+    }
+
+    /* SURPRISE */
+    .surprise-section {
+      background:
+        radial-gradient(circle at bottom right,#e9c9b5,transparent 45%),
+        linear-gradient(135deg,#f8e8dc,#fff7ef);
+    }
+
+    .surprise-section h2 {
+      font-family: 'Cormorant Garamond',serif;
+      font-size: 44px;
+      margin-bottom: 20px;
+      color: #805044;
+    }
+
+    .surprise-btn {
+      margin-top: 25px;
+      padding: 14px 30px;
+      background: linear-gradient(135deg,#80564b,#b18467);
+      border: 1px solid #dfc19f;
+      color: white;
+      border-radius: 30px;
+      cursor: pointer;
+      font-family: 'Poppins',sans-serif;
+      transition: .3s;
+    }
+
+    .surprise-btn:hover { transform: scale(1.05); }
+
+    #surpriseMessage {
+      display: none;
+      max-width: 600px;
+      margin: 30px auto 0;
+      line-height: 2;
+      font-family: 'Cormorant Garamond',serif;
+      font-size: 25px;
+      color: #805044;
+      animation: fadeUp 1s ease;
+    }
+
+    /* FOOTER */
+    footer {
+      padding: 60px 20px;
+      text-align: center;
+      background: linear-gradient(135deg,#593c32,#80564b);
+      color: white;
+    }
+
+    footer h2 {
+      font-family: 'Great Vibes',cursive;
+      font-size: 60px;
+      font-weight: 400;
+      margin: 10px 0;
+      color: #f8e4c9;
+    }
+
+    footer p {
+      font-size: 12px;
+      letter-spacing: 2px;
+      line-height: 2;
+    }
+
+    /* MUSIC CONTROL */
+    #musicButton {
+      position: fixed;
+      bottom: 22px;
+      right: 20px;
+      z-index: 1000;
+      background: linear-gradient(135deg,#80564b,#b18467);
+      color: white;
+      border: 1px solid #e8c89f;
+      padding: 13px 20px;
+      border-radius: 30px;
+      font-family: 'Poppins',sans-serif;
+      font-size: 13px;
+      cursor: pointer;
+      box-shadow: 0 5px 20px rgba(75,45,35,.25);
+      transition: .3s;
+    }
+
+    #musicButton:hover { transform: scale(1.05); }
+
+    /* FALLING PETALS */
+    .petal {
+      position: fixed;
+      top: -30px;
+      z-index: 10;
+      pointer-events: none;
+      animation: fall linear forwards;
+      opacity: .8;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(25px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* MOBILE */
+    @media(max-width:650px) {
+      section { padding: 65px 18px; }
+
+      .cover h3 {
+        font-size: 15px;
+        letter-spacing: 3px;
+      }
+
+      .cover p { font-size: 19px; }
+      .cover-content { padding: 35px 20px; }
+      .events-grid { grid-template-columns: 1fr; }
+
+      .time-box {
+        width: 75px;
+        padding: 15px 5px;
+      }
+
+      .time-box span { font-size: 27px; }
+      .countdown { gap: 8px; }
+
+      .countdown-section h2,
+      .events-section h2,
+      .surprise-section h2 {
+        font-size: 35px;
+      }
+
+      #musicButton {
+        bottom: 15px;
+        right: 12px;
+        padding: 11px 16px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- OPENING COVER -->
+  <div class="cover" id="cover">
+    <div class="cover-content">
+      <h3>YOU ARE CORDIALLY INVITED TO CELEBRATE</h3>
+      <h1>Amisha & Aman</h1>
+      <p>Two hearts, two families, one beautiful forever</p>
+
+      <button class="open-btn" onclick="openInvitation()">
+        OPEN YOUR INVITATION ♡
+      </button>
+    </div>
+  </div>
+
+  <!-- INTRODUCTION -->
+  <section class="intro" id="invitation">
+    <div class="small-heading">Together with our families</div>
+
+    <div class="couple-names">
+      Amisha <span class="ampersand">&</span> Aman
+    </div>
+
+    <div class="divider">❀</div>
+
+    <p class="intro-text">
+      With immense joy and the blessings of our families,
+      we invite you to be a part of our beautiful journey
+      as we begin a new chapter of love, laughter and togetherness.
+      <br><br>
+      Your presence and blessings will make our celebrations
+      even more special.
+    </p>
+
+    <div class="divider">♡</div>
+    <p class="small-heading">Save the dates</p>
+    <h2 class="intro-date">January – February 2027</h2>
+  </section>
+
+  <!-- COUNTDOWN -->
+  <section class="countdown-section">
+    <div class="small-heading" style="color:#f0d3b6;">
+      The big day is approaching
+    </div>
+
+    <h2>Counting Down to Forever</h2>
+    <p>20 February 2027</p>
+
+    <div class="countdown">
+      <div class="time-box">
+        <span id="days">00</span>
+        <small>DAYS</small>
+      </div>
+      <div class="time-box">
+        <span id="hours">00</span>
+        <small>HOURS</small>
+      </div>
+      <div class="time-box">
+        <span id="minutes">00</span>
+        <small>MINUTES</small>
+      </div>
+      <div class="time-box">
+        <span id="seconds">00</span>
+        <small>SECONDS</small>
+      </div>
+    </div>
+  </section>
+
+  <!-- EVENTS -->
+  <section class="events-section">
+    <div class="small-heading">The celebrations</div>
+    <h2>Our Wedding Events</h2>
+    <div class="divider">❀</div>
+
+    <div class="events-grid">
+
+      <!-- ENGAGEMENT -->
+      <div class="event-card">
+        <div class="event-icon">💍</div>
+        <h3>Engagement</h3>
+        <div class="event-date">31 JANUARY 2027</div>
+        <p>
+          A promise of forever, a beautiful beginning
+          to our happily ever after.
+        </p>
+
+        <div class="venue-info">
+          <p class="venue-name">📍 Milan Vatika</p>
+          <p class="venue-address">
+            Sector 11, Faridabad,<br>
+            Haryana, India.
+          </p>
+          <a class="map-link"
+             href="https://www.google.com/maps/search/?api=1&query=Milan+Vatika+Sector+11+Faridabad"
+             target="_blank" rel="noopener noreferrer">
+            VIEW LOCATION ↗
+          </a>
+        </div>
+      </div>
+
+      <!-- HALDI -->
+      <div class="event-card">
+        <div class="event-icon">🌼</div>
+        <h3>Haldi</h3>
+        <div class="event-date">19 FEBRUARY 2027</div>
+        <p>
+          A splash of yellow, a whole lot of laughter
+          and blessings for our new beginning.
+        </p>
+
+        <div class="venue-info">
+          <p class="venue-name">📍 Venue details</p>
+          <p class="venue-address">To be announced</p>
+          <p class="venue-tba">Location details coming soon.</p>
+        </div>
+      </div>
+
+      <!-- MEHENDI -->
+      <div class="event-card">
+        <div class="event-icon">🌿</div>
+        <h3>Mehendi</h3>
+        <div class="event-date">19 FEBRUARY 2027</div>
+        <p>
+          Beautiful henna, music, dancing and
+          memories that will last forever.
+        </p>
+
+        <div class="venue-info">
+          <p class="venue-name">📍 Venue details</p>
+          <p class="venue-address">To be announced</p>
+          <p class="venue-tba">Location details coming soon.</p>
+        </div>
+      </div>
+
+      <!-- WEDDING -->
+      <div class="event-card">
+        <div class="event-icon">❤️</div>
+        <h3>Wedding</h3>
+        <div class="event-date">20 FEBRUARY 2027</div>
+        <p>
+          The day we tie the knot and begin
+          our forever together.
+        </p>
+
+        <div class="venue-info">
+          <p class="venue-name">
+            📍 Grand Ambience by The Big Orchid
+          </p>
+          <p class="venue-address">
+            Faridabad, Haryana, India.
+          </p>
+          <a class="map-link"
+             href="https://www.google.com/maps/search/?api=1&query=Grand+Ambience+by+The+Big+Orchid+Faridabad"
+             target="_blank" rel="noopener noreferrer">
+            VIEW LOCATION ↗
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SURPRISE MESSAGE -->
+  <section class="surprise-section">
+    <div class="divider">♡</div>
+    <h2>A Little Message for You</h2>
+    <p>
+      Every celebration becomes more beautiful
+      when shared with the people we love.
+    </p>
+
+    <button class="surprise-btn" onclick="showSurprise()">
+      CLICK FOR A SURPRISE ✨
+    </button>
+
+    <div id="surpriseMessage">
+      We cannot imagine celebrating this special
+      chapter without you!
+      <br><br>
+      Come with your blessings, smiles and lots of love.
+      <br>
+      We can't wait to celebrate with you! ❤️
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>WITH LOVE AND JOY</p>
+    <h2>Amisha & Aman</h2>
+    <p>31 JANUARY – 20 FEBRUARY 2027</p>
+    <div style="font-size:25px;margin-top:15px;">♡ ❀ ♡</div>
+  </footer>
+
+  <!-- BACKGROUND MUSIC -->
+  <audio id="weddingMusic" autoplay loop preload="auto">
+    <source src="NICOLE%20KIDMAN.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- MUSIC CONTROL -->
+  <button id="musicButton" onclick="toggleMusic()">
+    ♫ Music Loading...
+  </button>
+
+  <script>
+    // MUSIC CONTROLS
+    const weddingMusic = document.getElementById("weddingMusic");
+    const musicButton = document.getElementById("musicButton");
+
+    async function playMusic() {
+      try {
+        await weddingMusic.play();
+        musicButton.innerHTML = "♫ Pause Music";
+      } catch (error) {
+        musicButton.innerHTML = "♫ Tap to Play Music";
+        console.log("Browser blocked autoplay. Music will start after interaction.");
+      }
+    }
+
+    // ATTEMPT AUTOPLAY ON PAGE LOAD
+    window.addEventListener("load", () => {
+      playMusic();
+    });
+
+    // FALLBACK: START MUSIC ON FIRST INTERACTION
+    function startMusicOnFirstInteraction() {
+      if (weddingMusic.paused) {
+        playMusic();
+      }
+
+      document.removeEventListener("pointerdown", startMusicOnFirstInteraction);
+      document.removeEventListener("keydown", startMusicOnFirstInteraction);
+    }
+
+    document.addEventListener("pointerdown", startMusicOnFirstInteraction);
+    document.addEventListener("keydown", startMusicOnFirstInteraction);
+
+    // MUSIC PAUSE / RESUME
+    function toggleMusic() {
+      if (weddingMusic.paused) {
+        playMusic();
+      } else {
+        weddingMusic.pause();
+        musicButton.innerHTML = "♫ Play Music";
+      }
+    }
+
+    // OPEN INVITATION
+    function openInvitation() {
+      playMusic();
+
+      document.getElementById("invitation").scrollIntoView({
+        behavior: "smooth"
+      });
+    }
+
+    // WEDDING COUNTDOWN
+    const weddingDate = new Date(2027, 1, 20, 18, 0, 0).getTime();
+
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const distance = weddingDate - now;
+
+      if (distance <= 0) {
+        document.getElementById("days").textContent = "00";
+        document.getElementById("hours").textContent = "00";
+        document.getElementById("minutes").textContent = "00";
+        document.getElementById("seconds").textContent = "00";
+        return;
+      }
+
+      document.getElementById("days").textContent =
+        Math.floor(distance / (1000 * 60 * 60 * 24));
+
+      document.getElementById("hours").textContent =
+        Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+
+      document.getElementById("minutes").textContent =
+        Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+
+      document.getElementById("seconds").textContent =
+        Math.floor((distance % (1000 * 60)) / 1000);
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // SURPRISE MESSAGE
+    function showSurprise() {
+      document.getElementById("surpriseMessage").style.display = "block";
+    }
+
+    // FALLING FLOWERS
+    function createPetal() {
+      const petal = document.createElement("div");
+      petal.className = "petal";
+
+      petal.textContent = ["🌸", "🌼", "✨", "❀"][
+        Math.floor(Math.random() * 4)
+      ];
+
+      petal.style.left = Math.random() * 100 + "vw";
+      petal.style.fontSize = (12 + Math.random() * 15) + "px";
+      petal.style.animationDuration = (5 + Math.random() * 5) + "s";
+
+      document.body.appendChild(petal);
+      setTimeout(() => petal.remove(), 10000);
+    }
+
+    setInterval(createPetal, 700);
+  </script>
+
+</body>
+</html>
